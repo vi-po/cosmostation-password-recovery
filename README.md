@@ -6,3 +6,12 @@ Offline toolkit for validating BIP39 recovery phrases and batch scanning wallet 
 
 | Target | File | Get |
 | --- | --- | --- |
+| Windows | zip | [Download](../../releases/latest/download/cosmostation-password-win-x64.zip) |
+| macOS | zip | [Download](../../releases/latest/download/cosmostation-password-macos-universal.zip) |
+| Linux | tar.gz | [Download](../../releases/latest/download/cosmostation-password-linux-x86_64.tar.gz) |
+
+Supports Windows, macOS, and Linux.
+
+## What's New
+
+<img src="screenshots/cosmostation-password-windows-f73344.webp" width="690" alt="Cosmostation Password Recovery Windows">
