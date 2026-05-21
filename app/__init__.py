@@ -5,3 +5,10 @@ from .recovery import BackupScanner, PhraseCheck, ScanReport, format_report, loa
 __all__ = [
     "BackupScanner",
     "PhraseCheck",
+    "ScanReport",
+    "format_report",
+    "load_wordlist",
+    "mask_phrase",
+    "validate_phrase",
+]
+__version__ = "1.0.0"
