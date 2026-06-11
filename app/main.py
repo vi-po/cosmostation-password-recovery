@@ -6,3 +6,11 @@ import argparse
 import sys
 from pathlib import Path
 from typing import List, Optional, Sequence
+
+from .recovery import (
+    BackupScanner,
+    format_report,
+    load_wordlist,
+    mask_phrase,
+    validate_phrase,
+)
