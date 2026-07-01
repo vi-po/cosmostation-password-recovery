@@ -6,3 +6,12 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+
+VALID_WORD_COUNTS = (12, 15, 18, 21, 24)
+WORD_RE = re.compile(r"^[a-z]+$")
+ASSET_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{1,31}$")
+
+
+def load_wordlist(path: Path) -> List[str]:
+    """Load a BIP39 wordlist from disk and return normalized lowercase words."""
