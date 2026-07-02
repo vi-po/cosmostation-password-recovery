@@ -15,3 +15,11 @@ def build_wordlist() -> list:
 
 
 def phrase_for_entropy(entropy: bytes, words: list) -> str:
+    """Encode entropy bytes into a BIP39 phrase using the supplied wordlist."""
+    checksum_len = len(entropy) * 8 // 32
+    digest = hashlib.sha256(entropy).digest()
+    checksum = digest[0] >> (8 - checksum_len)
+    total_bits = len(entropy) * 8 + checksum_len
+    value = (int.from_bytes(entropy, "big") << checksum_len) | checksum
+    parts = []
+    for shift in range(total_bits - 11, -1, -11):
