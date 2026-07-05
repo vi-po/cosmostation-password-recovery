@@ -23,3 +23,11 @@ def phrase_for_entropy(entropy: bytes, words: list) -> str:
     value = (int.from_bytes(entropy, "big") << checksum_len) | checksum
     parts = []
     for shift in range(total_bits - 11, -1, -11):
+        parts.append(words[(value >> shift) & 0x7FF])
+    return " ".join(parts)
+
+
+class PhraseValidationTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.words = build_wordlist()
+
