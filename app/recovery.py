@@ -15,3 +15,11 @@ ASSET_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{1,31}$")
 
 def load_wordlist(path: Path) -> List[str]:
     """Load a BIP39 wordlist from disk and return normalized lowercase words."""
+    words: List[str] = []
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        word = raw.strip().lower()
+        if not word or word.startswith("#"):
+            continue
+        if not WORD_RE.match(word):
+            raise ValueError(f"invalid wordlist entry: {raw!r}")
+        words.append(word)
