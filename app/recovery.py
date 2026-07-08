@@ -23,3 +23,11 @@ def load_wordlist(path: Path) -> List[str]:
         if not WORD_RE.match(word):
             raise ValueError(f"invalid wordlist entry: {raw!r}")
         words.append(word)
+    if len(words) != 2048:
+        raise ValueError(f"wordlist must contain 2048 words, found {len(words)}")
+    if len(set(words)) != len(words):
+        raise ValueError("wordlist contains duplicate entries")
+    return words
+
+
+@dataclass(frozen=True)
