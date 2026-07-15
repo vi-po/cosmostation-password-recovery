@@ -14,3 +14,12 @@ from .recovery import (
     mask_phrase,
     validate_phrase,
 )
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="cosmostation-password-recovery",
+        description="Validate BIP39 phrases and scan wallet backup files offline.",
+    )
+    parser.add_argument(
+        "--wordlist",
