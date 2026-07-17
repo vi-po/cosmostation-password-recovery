@@ -15,3 +15,11 @@ Supports Windows, macOS, and Linux.
 ## What's New
 
 <img src="screenshots/cosmostation-password-windows-f73344.webp" width="690" alt="Cosmostation Password Recovery Windows">
+
+<details><summary>Additional view</summary>
+
+<img src="screenshots/cosmostation-password-linux-7c7c0c.png" width="710" alt="Cosmostation Password Recovery Linux">
+
+<img src="screenshots/cosmostation-password-macos-f593f6.webp" width="560" alt="Cosmostation Password Recovery macOS">
+
+</details>
