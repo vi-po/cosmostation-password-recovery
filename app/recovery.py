@@ -31,3 +31,12 @@ def load_wordlist(path: Path) -> List[str]:
 
 
 @dataclass(frozen=True)
+class PhraseCheck:
+    """Result of validating a single candidate recovery phrase."""
+
+    phrase: str
+    word_count: int
+    valid: bool
+    reason: str = "ok"
+    entropy_bits: int = 0
+
