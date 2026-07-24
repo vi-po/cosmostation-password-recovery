@@ -23,3 +23,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--wordlist",
+        type=Path,
+        default=Path("wordlist.txt"),
+        help="path to a 2048 word BIP39 wordlist",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    check = sub.add_parser("check", help="validate a single recovery phrase")
+    check.add_argument("phrase", nargs="+", help="space separated phrase words")
