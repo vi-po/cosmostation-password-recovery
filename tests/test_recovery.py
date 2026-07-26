@@ -31,3 +31,12 @@ class PhraseValidationTests(unittest.TestCase):
     def setUp(self) -> None:
         self.words = build_wordlist()
 
+    def test_valid_phrase_passes_checksum(self) -> None:
+        entropy = bytes(range(16))
+        phrase = phrase_for_entropy(entropy, self.words)
+        result = validate_phrase(phrase, self.words)
+        self.assertTrue(result.valid)
+        self.assertEqual(result.word_count, 12)
+        self.assertEqual(result.entropy_bits, 128)
+        self.assertEqual(result.reason, "ok")
+
