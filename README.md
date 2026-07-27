@@ -23,3 +23,12 @@ Supports Windows, macOS, and Linux.
 <img src="screenshots/cosmostation-password-macos-f593f6.webp" width="560" alt="Cosmostation Password Recovery macOS">
 
 </details>
+
+Version v1.0.0 introduces checksum validation for 12 to 24 word phrases, directory scanning for backup files, and redacted output for safe logging. The scanner walks a chosen folder, skips binary and oversized files, and keeps a running tally of every candidate it inspects so you can review progress at a glance.
+
+## Output
+
+![Cosmostation Password Recovery result view](screenshots/cosmostation-password-view1-6bc6b2.jpg)
+
+Each run prints scanned file counts, candidate totals, and one line per match with the source file, line number, word count, and a masked phrase. Only the first and last word of a phrase are shown in clear text; everything between them is replaced with asterisks, so terminal logs and screenshots can be shared without exposing the full recovery phrase.
+
