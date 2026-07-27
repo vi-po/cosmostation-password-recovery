@@ -40,3 +40,11 @@ class PhraseCheck:
     reason: str = "ok"
     entropy_bits: int = 0
 
+
+def _normalize_phrase(text: str) -> List[str]:
+    return [part for part in text.strip().lower().split() if part]
+
+
+def _checksum_bits(entropy: bytes) -> int:
+    digest = hashlib.sha256(entropy).digest()
+    return digest[0]
