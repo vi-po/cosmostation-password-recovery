@@ -40,3 +40,11 @@ class PhraseValidationTests(unittest.TestCase):
         self.assertEqual(result.entropy_bits, 128)
         self.assertEqual(result.reason, "ok")
 
+    def test_checksum_mismatch_is_reported(self) -> None:
+        entropy = bytes(range(16))
+        phrase = phrase_for_entropy(entropy, self.words)
+        parts = phrase.split()
+        parts[-1] = self.words[(self.words.index(parts[-1]) + 1) % 2048]
+        result = validate_phrase(" ".join(parts), self.words)
+        self.assertFalse(result.valid)
+        self.assertEqual(result.reason, "checksum mismatch")
