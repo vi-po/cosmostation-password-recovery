@@ -48,3 +48,11 @@ class PhraseValidationTests(unittest.TestCase):
         result = validate_phrase(" ".join(parts), self.words)
         self.assertFalse(result.valid)
         self.assertEqual(result.reason, "checksum mismatch")
+
+    def test_unknown_word_and_bad_count(self) -> None:
+        short = validate_phrase("word0000 word0001", self.words)
+        self.assertFalse(short.valid)
+        self.assertEqual(short.reason, "unsupported word count")
+        unknown = validate_phrase(" ".join(["word0000"] * 11 + ["zzzz"]), self.words)
+        self.assertFalse(unknown.valid)
+        self.assertIn("unknown word", unknown.reason)
