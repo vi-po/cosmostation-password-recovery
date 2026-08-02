@@ -31,3 +31,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     check = sub.add_parser("check", help="validate a single recovery phrase")
     check.add_argument("phrase", nargs="+", help="space separated phrase words")
+
+    scan = sub.add_parser("scan", help="scan a directory of backup files")
+    scan.add_argument("directory", type=Path, help="directory to scan")
+    scan.add_argument("--show-phrases", action="store_true", help="print full phrases")
+    scan.add_argument("--only-valid", action="store_true", help="print only valid matches")
+    return parser
+
+
