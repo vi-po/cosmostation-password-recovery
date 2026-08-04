@@ -32,3 +32,11 @@ Version v1.0.0 introduces checksum validation for 12 to 24 word phrases, directo
 
 Each run prints scanned file counts, candidate totals, and one line per match with the source file, line number, word count, and a masked phrase. Only the first and last word of a phrase are shown in clear text; everything between them is replaced with asterisks, so terminal logs and screenshots can be shared without exposing the full recovery phrase.
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full release history.
+
+## Build from Source
+
+```
+pyproject.toml
