@@ -40,3 +40,12 @@ See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
 ```
 pyproject.toml
+app/__init__.py
+app/main.py
+app/recovery.py
+tests/test_recovery.py
+```
+
+Run the unit tests with `python3 -m unittest discover -s tests -v`.
+
+Compile check: `python3 -m compileall -q .`.
