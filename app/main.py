@@ -39,3 +39,11 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def run_check(words: Sequence[str], phrase_parts: Sequence[str]) -> int:
+    phrase = " ".join(phrase_parts)
+    result = validate_phrase(phrase, words)
+    status = "valid" if result.valid else "invalid"
+    print(f"{status}: {result.word_count} words ({result.reason})")
+    if result.valid:
+        print(f"entropy bits: {result.entropy_bits}")
+        print(f"phrase: {mask_phrase(result.phrase)}")
