@@ -56,3 +56,11 @@ class PhraseValidationTests(unittest.TestCase):
         unknown = validate_phrase(" ".join(["word0000"] * 11 + ["zzzz"]), self.words)
         self.assertFalse(unknown.valid)
         self.assertIn("unknown word", unknown.reason)
+
+    def test_mask_phrase_hides_middle_words(self) -> None:
+        masked = mask_phrase("word0000 word0001 word0002")
+        self.assertEqual(masked.split()[0], "word0000")
+        self.assertEqual(masked.split()[-1], "word0002")
+        self.assertNotIn("word0001", masked)
+
+
