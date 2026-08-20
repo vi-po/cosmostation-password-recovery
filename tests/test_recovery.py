@@ -73,3 +73,11 @@ class BackupScannerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             (base / "nested").mkdir()
+            (base / "backup.txt").write_text(
+                "# wallet backup\n" + self.phrase + "\nnot a real phrase\n",
+                encoding="utf-8",
+            )
+            (base / "nested" / "notes.bak").write_text(
+                " ".join(self.words[:12]) + "\n", encoding="utf-8"
+            )
+            (base / "ignored.log").write_text(self.phrase, encoding="utf-8")
