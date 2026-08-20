@@ -64,3 +64,12 @@ class PhraseValidationTests(unittest.TestCase):
         self.assertNotIn("word0001", masked)
 
 
+class BackupScannerTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.words = build_wordlist()
+        self.phrase = phrase_for_entropy(bytes(range(16)), self.words)
+
+    def test_scan_directory_finds_valid_and_invalid(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / "nested").mkdir()
