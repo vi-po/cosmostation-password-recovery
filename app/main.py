@@ -47,3 +47,12 @@ def run_check(words: Sequence[str], phrase_parts: Sequence[str]) -> int:
     if result.valid:
         print(f"entropy bits: {result.entropy_bits}")
         print(f"phrase: {mask_phrase(result.phrase)}")
+    return 0 if result.valid else 1
+
+
+def run_scan(
+    words: Sequence[str],
+    directory: Path,
+    show_phrases: bool = False,
+    only_valid: bool = False,
+) -> int:
