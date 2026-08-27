@@ -81,3 +81,11 @@ class BackupScannerTests(unittest.TestCase):
                 " ".join(self.words[:12]) + "\n", encoding="utf-8"
             )
             (base / "ignored.log").write_text(self.phrase, encoding="utf-8")
+
+            report = BackupScanner(self.words).scan_directory(base)
+            stats = report.summary()
+            self.assertEqual(stats["scanned_files"], 2)
+            self.assertEqual(stats["candidates"], 3)
+            self.assertEqual(stats["valid"], 1)
+            self.assertEqual(stats["invalid"], 2)
+            valid = report.valid_records[0]
