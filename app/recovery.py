@@ -48,3 +48,11 @@ def _normalize_phrase(text: str) -> List[str]:
 def _checksum_bits(entropy: bytes) -> int:
     digest = hashlib.sha256(entropy).digest()
     return digest[0]
+
+
+def validate_phrase(text: str, words: Sequence[str]) -> PhraseCheck:
+    """Validate a BIP39 phrase against a loaded wordlist.
+
+    Checks word count, membership, and the trailing checksum bits derived from
+    the SHA-256 digest of the reconstructed entropy.
+    """
