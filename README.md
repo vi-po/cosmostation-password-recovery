@@ -49,3 +49,11 @@ tests/test_recovery.py
 Run the unit tests with `python3 -m unittest discover -s tests -v`.
 
 Compile check: `python3 -m compileall -q .`.
+
+Validate a phrase: `python3 -m app.main --wordlist wordlist.txt check <phrase words>`.
+
+Scan a folder: `python3 -m app.main --wordlist wordlist.txt scan ./backups`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
