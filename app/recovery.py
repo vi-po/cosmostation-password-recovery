@@ -56,3 +56,12 @@ def validate_phrase(text: str, words: Sequence[str]) -> PhraseCheck:
     Checks word count, membership, and the trailing checksum bits derived from
     the SHA-256 digest of the reconstructed entropy.
     """
+    parts = _normalize_phrase(text)
+    count = len(parts)
+    if count not in VALID_WORD_COUNTS:
+        return PhraseCheck(text, count, False, "unsupported word count")
+
+    index = {word: i for i, word in enumerate(words)}
+    indices: List[int] = []
+    for part in parts:
+        if part not in index:
