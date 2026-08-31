@@ -65,3 +65,11 @@ def validate_phrase(text: str, words: Sequence[str]) -> PhraseCheck:
     indices: List[int] = []
     for part in parts:
         if part not in index:
+            return PhraseCheck(text, count, False, f"unknown word: {part}")
+        indices.append(index[part])
+
+    total_bits = count * 11
+    checksum_len = total_bits // 33
+    entropy_len = total_bits - checksum_len
+
+    accumulator = 0
