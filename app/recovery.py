@@ -73,3 +73,11 @@ def validate_phrase(text: str, words: Sequence[str]) -> PhraseCheck:
     entropy_len = total_bits - checksum_len
 
     accumulator = 0
+    for value in indices:
+        accumulator = (accumulator << 11) | value
+
+    checksum = accumulator & ((1 << checksum_len) - 1)
+    entropy_value = accumulator >> checksum_len
+    entropy = entropy_value.to_bytes(entropy_len // 8, "big")
+
+    expected = _checksum_bits(entropy) >> (8 - checksum_len)
