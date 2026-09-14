@@ -89,3 +89,12 @@ class BackupScannerTests(unittest.TestCase):
             self.assertEqual(stats["valid"], 1)
             self.assertEqual(stats["invalid"], 2)
             valid = report.valid_records[0]
+            self.assertEqual(valid.source, "backup.txt")
+            self.assertEqual(valid.line_no, 2)
+
+            rendered = format_report(report)
+            self.assertIn("valid: 1", rendered)
+            self.assertIn("backup.txt:2", rendered)
+
+    def test_wordlist_loader_rejects_wrong_size(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
