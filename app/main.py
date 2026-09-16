@@ -56,3 +56,11 @@ def run_scan(
     show_phrases: bool = False,
     only_valid: bool = False,
 ) -> int:
+    scanner = BackupScanner(words)
+    report = scanner.scan_directory(directory)
+    if only_valid:
+        report.records = report.valid_records
+    if show_phrases:
+        print(format_report(report))
+    else:
+        stats = report.summary()
