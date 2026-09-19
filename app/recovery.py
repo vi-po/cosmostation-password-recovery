@@ -81,3 +81,12 @@ def validate_phrase(text: str, words: Sequence[str]) -> PhraseCheck:
     entropy = entropy_value.to_bytes(entropy_len // 8, "big")
 
     expected = _checksum_bits(entropy) >> (8 - checksum_len)
+    if checksum != expected:
+        return PhraseCheck(text, count, False, "checksum mismatch", entropy_len)
+    return PhraseCheck(text, count, True, "ok", entropy_len)
+
+
+@dataclass
+class BackupRecord:
+    """One candidate phrase discovered inside a wallet backup file."""
+
