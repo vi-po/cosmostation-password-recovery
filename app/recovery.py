@@ -90,3 +90,11 @@ def validate_phrase(text: str, words: Sequence[str]) -> PhraseCheck:
 class BackupRecord:
     """One candidate phrase discovered inside a wallet backup file."""
 
+    source: str
+    line_no: int
+    phrase: str
+    word_count: int
+    valid: bool
+    reason: str
+    entropy_bits: int = 0
+
