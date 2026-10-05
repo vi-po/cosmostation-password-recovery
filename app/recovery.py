@@ -98,3 +98,11 @@ class BackupRecord:
     reason: str
     entropy_bits: int = 0
 
+
+def _candidate_lines(content: str) -> Iterable[Tuple[int, str]]:
+    for line_no, raw in enumerate(content.splitlines(), start=1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        yield line_no, line
+
