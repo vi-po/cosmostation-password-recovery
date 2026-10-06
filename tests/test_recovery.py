@@ -98,3 +98,11 @@ class BackupScannerTests(unittest.TestCase):
 
     def test_wordlist_loader_rejects_wrong_size(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "wordlist.txt"
+            path.write_text("\n".join(self.words[:10]), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_wordlist(path)
+
+
+if __name__ == "__main__":
+    unittest.main()
