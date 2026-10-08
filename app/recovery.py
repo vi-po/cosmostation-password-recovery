@@ -106,3 +106,12 @@ def _candidate_lines(content: str) -> Iterable[Tuple[int, str]]:
             continue
         yield line_no, line
 
+
+@dataclass
+class ScanReport:
+    """Aggregated outcome of scanning a directory of backup files."""
+
+    scanned_files: int = 0
+    skipped_files: int = 0
+    records: List[BackupRecord] = field(default_factory=list)
+
