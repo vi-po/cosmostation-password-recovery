@@ -115,3 +115,11 @@ class ScanReport:
     skipped_files: int = 0
     records: List[BackupRecord] = field(default_factory=list)
 
+    @property
+    def valid_records(self) -> List[BackupRecord]:
+        return [record for record in self.records if record.valid]
+
+    @property
+    def invalid_records(self) -> List[BackupRecord]:
+        return [record for record in self.records if not record.valid]
+
