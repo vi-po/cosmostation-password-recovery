@@ -123,3 +123,11 @@ class ScanReport:
     def invalid_records(self) -> List[BackupRecord]:
         return [record for record in self.records if not record.valid]
 
+    def summary(self) -> Dict[str, int]:
+        return {
+            "scanned_files": self.scanned_files,
+            "skipped_files": self.skipped_files,
+            "candidates": len(self.records),
+            "valid": len(self.valid_records),
+            "invalid": len(self.invalid_records),
+        }
