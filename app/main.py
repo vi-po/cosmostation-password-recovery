@@ -64,3 +64,11 @@ def run_scan(
         print(format_report(report))
     else:
         stats = report.summary()
+        print(
+            "scanned {scanned_files} files, {candidates} candidates, "
+            "{valid} valid, {invalid} invalid".format(**stats)
+        )
+        for record in report.records:
+            status = "ok" if record.valid else "bad"
+            print(
+                f"{record.source}:{record.line_no} [{status}] "
