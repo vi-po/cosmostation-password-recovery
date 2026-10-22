@@ -72,3 +72,11 @@ def run_scan(
             status = "ok" if record.valid else "bad"
             print(
                 f"{record.source}:{record.line_no} [{status}] "
+                f"{mask_phrase(record.phrase)}"
+            )
+    return 0
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
