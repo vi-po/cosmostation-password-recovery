@@ -80,3 +80,12 @@ def run_scan(
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    try:
+        words = load_wordlist(args.wordlist)
+    except (OSError, ValueError) as error:
+        print(f"wordlist error: {error}", file=sys.stderr)
+        return 2
+
+    if args.command == "check":
+        return run_check(words, args.phrase)
+    if args.command == "scan":
