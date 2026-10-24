@@ -131,3 +131,12 @@ class ScanReport:
             "valid": len(self.valid_records),
             "invalid": len(self.invalid_records),
         }
+
+
+class BackupScanner:
+    """Scan a directory tree for candidate recovery phrases."""
+
+    SUFFIXES = (".txt", ".bak", ".backup", ".dat")
+
+    def __init__(self, wordlist: Sequence[str], suffixes: Optional[Sequence[str]] = None) -> None:
+        if not wordlist:
