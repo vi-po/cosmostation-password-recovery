@@ -140,3 +140,11 @@ class BackupScanner:
 
     def __init__(self, wordlist: Sequence[str], suffixes: Optional[Sequence[str]] = None) -> None:
         if not wordlist:
+            raise ValueError("wordlist must not be empty")
+        self._words = list(wordlist)
+        self._suffixes = tuple(suffixes) if suffixes else self.SUFFIXES
+
+    def _iter_files(self, base: Path) -> Iterable[Path]:
+        for path in sorted(base.rglob("*")):
+            if path.is_file() and path.suffix.lower() in self._suffixes:
+                yield path
