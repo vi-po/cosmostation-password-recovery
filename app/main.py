@@ -89,3 +89,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.command == "check":
         return run_check(words, args.phrase)
     if args.command == "scan":
+        try:
+            return run_scan(
+                words,
+                args.directory,
+                show_phrases=args.show_phrases,
+                only_valid=args.only_valid,
+            )
+        except (OSError, NotADirectoryError) as error:
