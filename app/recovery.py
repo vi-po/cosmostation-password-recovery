@@ -148,3 +148,11 @@ class BackupScanner:
         for path in sorted(base.rglob("*")):
             if path.is_file() and path.suffix.lower() in self._suffixes:
                 yield path
+
+    def scan_directory(self, base: Path) -> ScanReport:
+        """Walk ``base`` and validate every candidate phrase line."""
+        report = ScanReport()
+        if not base.is_dir():
+            raise NotADirectoryError(str(base))
+        for path in self._iter_files(base):
+            try:
