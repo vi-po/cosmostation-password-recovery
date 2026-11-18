@@ -156,3 +156,12 @@ class BackupScanner:
             raise NotADirectoryError(str(base))
         for path in self._iter_files(base):
             try:
+                content = path.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                report.skipped_files += 1
+                continue
+            report.scanned_files += 1
+            relative = path.relative_to(base).as_posix()
+            for line_no, line in _candidate_lines(content):
+                check = validate_phrase(line, self._words)
+                report.records.append(
