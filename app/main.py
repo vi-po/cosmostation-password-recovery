@@ -97,3 +97,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 only_valid=args.only_valid,
             )
         except (OSError, NotADirectoryError) as error:
+            print(f"scan error: {error}", file=sys.stderr)
+            return 2
+    parser.print_help()
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
