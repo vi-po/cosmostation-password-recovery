@@ -165,3 +165,11 @@ class BackupScanner:
             for line_no, line in _candidate_lines(content):
                 check = validate_phrase(line, self._words)
                 report.records.append(
+                    BackupRecord(
+                        source=relative,
+                        line_no=line_no,
+                        phrase=check.phrase,
+                        word_count=check.word_count,
+                        valid=check.valid,
+                        reason=check.reason,
+                        entropy_bits=check.entropy_bits,
