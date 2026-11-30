@@ -173,3 +173,11 @@ class BackupScanner:
                         valid=check.valid,
                         reason=check.reason,
                         entropy_bits=check.entropy_bits,
+                    )
+                )
+        return report
+
+    def scan_file(self, path: Path) -> ScanReport:
+        """Validate candidate phrases from a single backup file."""
+        report = ScanReport()
+        content = path.read_text(encoding="utf-8")
