@@ -190,3 +190,11 @@ class BackupScanner:
                     line_no=line_no,
                     phrase=check.phrase,
                     word_count=check.word_count,
+                    valid=check.valid,
+                    reason=check.reason,
+                    entropy_bits=check.entropy_bits,
+                )
+            )
+        return report
+
+
