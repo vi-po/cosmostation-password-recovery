@@ -181,3 +181,12 @@ class BackupScanner:
         """Validate candidate phrases from a single backup file."""
         report = ScanReport()
         content = path.read_text(encoding="utf-8")
+        report.scanned_files = 1
+        for line_no, line in _candidate_lines(content):
+            check = validate_phrase(line, self._words)
+            report.records.append(
+                BackupRecord(
+                    source=path.name,
+                    line_no=line_no,
+                    phrase=check.phrase,
+                    word_count=check.word_count,
