@@ -198,3 +198,11 @@ class BackupScanner:
         return report
 
 
+def mask_phrase(phrase: str) -> str:
+    """Return a redacted form of a phrase suitable for logs."""
+    parts = _normalize_phrase(phrase)
+    if len(parts) <= 2:
+        return " ".join("*" * len(part) for part in parts)
+    return " ".join([parts[0], "*" * len(parts[1]), parts[-1]])
+
+
