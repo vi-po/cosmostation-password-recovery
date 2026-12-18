@@ -206,3 +206,12 @@ def mask_phrase(phrase: str) -> str:
     return " ".join([parts[0], "*" * len(parts[1]), parts[-1]])
 
 
+def format_report(report: ScanReport) -> str:
+    """Render a scan report as deterministic plain text."""
+    stats = report.summary()
+    lines = [
+        f"files scanned: {stats['scanned_files']}",
+        f"files skipped: {stats['skipped_files']}",
+        f"candidates: {stats['candidates']}",
+        f"valid: {stats['valid']}",
+        f"invalid: {stats['invalid']}",
