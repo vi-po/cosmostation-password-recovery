@@ -215,3 +215,11 @@ def format_report(report: ScanReport) -> str:
         f"candidates: {stats['candidates']}",
         f"valid: {stats['valid']}",
         f"invalid: {stats['invalid']}",
+    ]
+    for record in report.records:
+        status = "ok" if record.valid else "bad"
+        lines.append(
+            f"{record.source}:{record.line_no} [{status}] "
+            f"{record.word_count} words ({record.reason}) {mask_phrase(record.phrase)}"
+        )
+    return "\n".join(lines)
